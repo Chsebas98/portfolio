@@ -1,0 +1,181 @@
+/* Estilo general oscuro */
+body, .landing {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #0f0f0f;
+  color: #f5f5f5;
+  line-height: 1.6;
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #1f1f1f, #0d0d0d);
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero h1 span {
+  color: #00d8ff; /* color acento */
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin-bottom: 2rem;
+  color: #cccccc;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  background: #00d8ff;
+  color: #0f0f0f;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #00a3cc;
+}
+
+/* Secciones */
+section {
+  padding: 4rem 2rem;
+}
+
+h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #00d8ff;
+}
+
+/* Sobre mí */
+.about p {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  color: #d1d1d1;
+}
+
+/* Proyectos */
+.projects .project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  background: #1a1a1a;
+  padding: 1.5rem;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-card h3 {
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+}
+
+.project-card p {
+  color: #bbbbbb;
+  margin-bottom: 1rem;
+}
+
+.project-card a {
+  color: #00d8ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.project-card a:hover {
+  text-decoration: underline;
+}
+
+/* Contacto */
+.contact p {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  text-align: center;
+  color: #d1d1d1;
+}
+
+
+/* Contenedor con línea vertical continua */
+.timeline-container {
+  position: relative;
+  padding-left: 40px; /* espacio para línea y puntos */
+}
+
+/* Línea: crece con transición al abrir */
+.timeline-container::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #00d8ff;
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 600ms ease;
+}
+.timeline-container.is-open::before {
+  transform: scaleY(1);
+}
+
+/* Cada item: animación fade+slide escalonada */
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateY(10px);
+}
+.timeline-container.is-open .timeline-item {
+  animation: fadeSlideIn 500ms ease forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Punto del timeline: aparece con pop */
+.timeline-dot {
+  position: absolute;
+  left: 10px;
+  top: 22px;         /* alineado con el inicio de la card */
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #00d8ff;
+  border: 2px solid #0f0f0f;
+  transform: scale(0);
+}
+.timeline-container.is-open .timeline-item .timeline-dot {
+  animation: popIn 300ms ease forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Keyframes */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
